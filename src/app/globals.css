@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Esta línea le dice a Tailwind v4 que active el modo oscuro cuando el botón ponga la clase 'dark' */
+@custom-variant dark (&:is(.dark *));
