@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { products } from "@/data/products"
+import Link from "next/link"
 
 export default function ProductList() {
   // Estas son las categorías de prueba para los filtros
@@ -38,7 +39,7 @@ export default function ProductList() {
       {/* Cuadrícula de Zapatillas (2 columnas en móvil, 4 en PC) */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
         {products.map(product => (
-          <div key={product.id} className="group cursor-pointer">
+          <Link href={`/producto/${product.id}`} key={product.id} className="group cursor-pointer block">
             
             {/* Contenedor de la foto de la zapatilla */}
             <div className="relative aspect-square bg-[#f6f6f6] dark:bg-zinc-900 rounded-xl overflow-hidden mb-3">
@@ -79,7 +80,7 @@ export default function ProductList() {
               </div>
             </div>
             
-          </div>
+          </Link>
         ))}
       </div>
 
