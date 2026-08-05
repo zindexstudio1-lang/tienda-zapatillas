@@ -3,12 +3,20 @@
 import { ShoppingBag, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation" // <-- 1. Importamos el hook de la ruta
 
 export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
+  const pathname = usePathname() // <-- 2. Obtenemos la URL actual
 
+  // eslint-disable-next-line
   useEffect(() => setMounted(true), [])
+
+  // <-- 3. LA MAGIA: Si la URL empieza con "/admin", ocultamos el Navbar entero
+  if (pathname?.startsWith("/admin")) {
+    return null
+  }
 
   // Evitamos cargar los íconos hasta que Next.js sepa qué tema usar
   if (!mounted) {
