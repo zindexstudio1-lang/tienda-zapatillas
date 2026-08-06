@@ -4,11 +4,13 @@ import { ShoppingBag, Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation" // <-- 1. Importamos el hook de la ruta
+import { useCart } from "@/context/CartContext"
 
 export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const pathname = usePathname() // <-- 2. Obtenemos la URL actual
+  const { cart, setIsCartOpen } = useCart()
 
   // eslint-disable-next-line
   useEffect(() => setMounted(true), [])
@@ -46,12 +48,14 @@ export default function Navbar() {
           </button>
 
           {/* Botón del Carrito */}
-          <button className="relative p-2 text-black dark:text-white hover:opacity-75 transition-opacity">
-            <ShoppingBag size={24} />
-            <span className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold text-white">
-              0
-            </span>
-          </button>
+          <button onClick={() => setIsCartOpen(true)} className="relative p-2">
+          <ShoppingBag size={24} />
+          {cart.length > 0 && (
+           <span className="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white dark:border-black">
+            {cart.length}
+          </span>
+        )}
+       </button>
         </div>
         
       </div>

@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
+import { CartProvider } from "@/context/CartContext";
+import CartSidebar from "@/components/CartSidebar";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,13 +19,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // Agregamos suppressHydrationWarning para que next-themes funcione sin advertencias
     <html lang="es" suppressHydrationWarning>
       <body className={`${inter.className} bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 ease-in-out min-h-screen`}>
-        <ThemeProvider>
-          <Navbar />
-          <main>{children}</main>
-        </ThemeProvider>
+        {/* El CartProvider envuelve la app para que el estado del carrito sea global */}
+        <CartProvider>
+          <ThemeProvider>
+            <Navbar />
+            <CartSidebar /> {/* El carrito lateral vive aquí, invisible hasta que se abre */}
+            <main>{children}</main>
+          </ThemeProvider>
+        </CartProvider>
       </body>
     </html>
   );
